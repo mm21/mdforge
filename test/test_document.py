@@ -1,4 +1,5 @@
 import warnings
+from pathlib import Path
 
 from pytest import FixtureRequest, mark, raises, warns
 from pytest_powerpack import ComparisonFiles
@@ -227,6 +228,23 @@ def test_frontmatter(
     doc = Document(frontmatter={"title": "Doc 1"}, elements=Paragraph("Hello, world!"))
 
     render_doc(doc, request, powerpack_comparison_files)
+
+
+@mark.parametrize("existing", [True, False])
+def test_render_file_on_error(tmp_path: Path, existing: bool):
+
+    path = tmp_path / "report.md"
+    if existing:
+        path.write_text("previous report")
+
+    doc = Document(elements=Ref("missing"))
+    with raises(RenderError):
+        doc.render_file(path, flavor="pandoc")
+
+    if existing:
+        assert path.read_text() == "previous report"
+    else:
+        assert not path.exists()
 
 
 def test_attributes_copy():

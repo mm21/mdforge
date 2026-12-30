@@ -120,8 +120,9 @@ class BaseElement(BaseNode, ABC):
         Write Markdown document using the provided flavor to the provided file.
         """
         path_norm = path if isinstance(path, Path) else Path(path)
+        content = self.render(flavor=flavor)
         with path_norm.open("w") as fh:
-            fh.write(self.render(flavor=flavor))
+            fh.write(content)
 
     def get_pandoc_extensions(self) -> list[str]:
         """
