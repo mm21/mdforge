@@ -186,6 +186,17 @@ def test_loose(doc: Document):
         )
 
 
+def test_loose_repeated_render():
+    """
+    Test that rendering a single loose item repeatedly wraps it only once.
+    """
+
+    for list_cls in LIST_CLASSES:
+        items = list_cls(["a"], loose=True)
+        first = items.render(flavor="pandoc")
+        assert items.render(flavor="pandoc") == first
+
+
 @compare_doc
 def test_elements(doc: Document):
     """
