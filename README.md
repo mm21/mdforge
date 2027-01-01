@@ -1,25 +1,32 @@
 # MDForge
-Pythonic multi-flavor Markdown generator
 
+<!-- pyprojkit-description-start -->
+Pythonic multi-flavor Markdown generator
+<!-- pyprojkit-description-end -->
+
+<!-- pyprojkit-badges-start -->
 [![Python versions](https://img.shields.io/pypi/pyversions/mdforge.svg)](https://pypi.org/project/mdforge)
 [![PyPI](https://img.shields.io/pypi/v/mdforge?color=%2334D058&label=pypi%20package)](https://pypi.org/project/mdforge)
-[![Tests](./badges/tests.svg?dummy=8484744)]()
 [![Coverage](./badges/cov.svg?dummy=8484744)]()
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Preflight](https://github.com/mm21/mdforge/actions/workflows/pyprojkit-preflight.yml/badge.svg?branch=main)](https://github.com/mm21/mdforge/actions/workflows/pyprojkit-preflight.yml)
+[![Release](https://github.com/mm21/mdforge/actions/workflows/pyprojkit-release.yml/badge.svg)](https://github.com/mm21/mdforge/actions/workflows/pyprojkit-release.yml) <!-- pyprojkit-badges-end -->
 
-- [MDForge](#mdforge)
-  - [Motivation](#motivation)
-  - [Getting started](#getting-started)
-  - [Working with documents](#working-with-documents)
-  - [Pythonic Markdown elements](#pythonic-markdown-elements)
-    - [Formatting](#formatting)
-    - [Lists](#lists)
-    - [Tables](#tables)
-    - [Images](#images)
-    - [Rendering standalone elements](#rendering-standalone-elements)
-  - [Advanced features](#advanced-features)
-    - [HTML attributes](#html-attributes)
-    - [Pandoc extensions](#pandoc-extensions)
+<!-- pyprojkit-toc-start -->
+- [Motivation](#motivation)
+- [Getting started](#getting-started)
+- [Working with documents](#working-with-documents)
+  - [Heading levels](#heading-levels)
+- [Pythonic Markdown elements](#pythonic-markdown-elements)
+  - [Formatting](#formatting)
+  - [Lists](#lists)
+  - [Tables](#tables)
+  - [Images](#images)
+  - [Rendering standalone elements](#rendering-standalone-elements)
+- [Advanced features](#advanced-features)
+  - [HTML attributes](#html-attributes)
+  - [Pandoc extensions](#pandoc-extensions)
+<!-- pyprojkit-toc-end -->
 
 ## Motivation
 
@@ -40,9 +47,9 @@ pip install mdforge
 
 Create your first Markdown document:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_getting_started" show="code" -->
 ```python
 from mdforge import Document, Paragraph, Section, Strong
-from pathlib import Path
 
 # create a document
 doc = Document()
@@ -56,20 +63,23 @@ doc += Section(
 # render pandoc-flavored Markdown document to a file
 doc.render_file("doc.md", flavor="pandoc")
 ```
+<!-- pyprojkit-example-end -->
 
 This is rendered as:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_getting_started" show="text:doc.md" -->
 ```markdown
 # My first MDForge document
 
 Hello, **world**!
-
 ```
+<!-- pyprojkit-example-end -->
 
 ## Working with documents
 
 The `Document` class is the fundamental interface to create a Markdown document. It implements a [Composite pattern](https://en.wikipedia.org/wiki/Composite_pattern) wherein elements are composed using the `+=` operator:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_working_with_documents" show="code" -->
 ```python
 from mdforge import BulletList, Document, Section
 
@@ -101,9 +111,11 @@ doc += [intro, key_points]
 
 doc.render_file("doc.md", flavor="pandoc")
 ```
+<!-- pyprojkit-example-end -->
 
 This is rendered as:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_working_with_documents" show="text:doc.md" -->
 ```markdown
 ---
 title: My Document
@@ -136,8 +148,8 @@ Elaboration on point 2.
 ## Point 3
 
 Elaboration on point 3.
-
 ```
+<!-- pyprojkit-example-end -->
 
 Note the following observations:
 
@@ -155,13 +167,25 @@ As a result, a section rendered by itself is a self-contained tree starting at l
 
 To generate a fragment to be placed in a larger document, pass an explicit `level`. Explicit levels are invariant of placement, and nested sections are relative to it:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_heading_levels" show="code" -->
 ```python
 from mdforge import Section
 
 fragment = Section("Fragment", level=3, elements=Section("Subsection"))
 
-assert fragment.render(flavor="pandoc") == "### Fragment\n\n#### Subsection"
+print(fragment.render(flavor="pandoc"))
 ```
+<!-- pyprojkit-example-end -->
+
+This is rendered as:
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_heading_levels" show="stdout[markdown]" -->
+```markdown
+### Fragment
+
+#### Subsection
+```
+<!-- pyprojkit-example-end -->
 
 When an element with an explicit level is rendered as part of a larger tree, its level is checked against its placement:
 
@@ -176,15 +200,9 @@ We have already seen basic elements and container elements. The following exampl
 
 ### Formatting
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_formatting" show="code" -->
 ```python
-from mdforge import (
-    Document,
-    Emph,
-    Paragraph,
-    Strikethrough,
-    Strong,
-    Underline,
-)
+from mdforge import Document, Emph, Paragraph, Strikethrough, Strong, Underline
 
 doc = Document()
 
@@ -209,9 +227,11 @@ doc += Paragraph(
 
 doc.render_file("doc.md", flavor="pandoc")
 ```
+<!-- pyprojkit-example-end -->
 
 This is rendered as:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_formatting" show="text:doc.md" -->
 ```markdown
 **Bold text**
 
@@ -224,8 +244,8 @@ _Italicized text_
 **_Bold and italicized text_**
 
 Normal text with **bold** and _italic_ segments.
-
 ```
+<!-- pyprojkit-example-end -->
 
 Note the following observations:
 
@@ -236,6 +256,7 @@ Note the following observations:
 
 MDForge supports bullet lists, numbered lists, and definition lists:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_lists" show="code" -->
 ```python
 from mdforge import (
     BulletList,
@@ -295,9 +316,11 @@ doc += BulletList(
 
 doc.render_file("doc.md", flavor="pandoc")
 ```
+<!-- pyprojkit-example-end -->
 
 This is rendered as:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_lists" show="text:doc.md" -->
 ```markdown
 - Item 1
 - Item 2
@@ -331,8 +354,8 @@ Term B
   1. Item 2-2
   <!-- end of list -->
 <!-- end of list -->
-
 ```
+<!-- pyprojkit-example-end -->
 
 Note the following observations:
 
@@ -343,8 +366,9 @@ Note the following observations:
 
 MDForge provides powerful table support with cell spanning, alignment, and formatting:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_tables" show="code" -->
 ```python
-from mdforge import BulletList, Cell, Document, Table
+from mdforge import BlockContainer, BulletList, Cell, Document, Table
 
 doc = Document()
 
@@ -415,9 +439,11 @@ doc += Table(
 
 doc.render_file("doc.md", flavor="pandoc")
 ```
+<!-- pyprojkit-example-end -->
 
 This is rendered as:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_tables" show="text:doc.md" -->
 ```markdown
 <!-- table start -->
 
@@ -494,8 +520,8 @@ Short text        This is longer text
 -----------------------------------------
 
 <!-- table end -->
-
 ```
+<!-- pyprojkit-example-end -->
 
 Note the following observations:
 
@@ -508,6 +534,7 @@ Note the following observations:
 
 MDForge supports both inline and block images:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_images" show="code" -->
 ```python
 from mdforge import BlockImage, Document, InlineImage, Paragraph
 
@@ -526,15 +553,17 @@ doc += BlockImage("./image.png", caption="Block image", align="center")
 
 doc.render_file("doc.md", flavor="pandoc")
 ```
+<!-- pyprojkit-example-end -->
 
 This is rendered as:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_images" show="text:doc.md" -->
 ```markdown
 Here is an inline image ![Inline image](./image.png) in a paragraph.
 
 ![Block image](./image.png){fig-align="center"}
-
 ```
+<!-- pyprojkit-example-end -->
 
 Note the following observations:
 
@@ -544,13 +573,23 @@ Note the following observations:
 
 Any element class can be rendered by itself, even if not placed in a document. This is useful for generating document snippets which may be embedded in a document, e.g. via a templating engine.
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_standalone" show="code" -->
 ```python
 from mdforge import InlineContainer, Strong
 
 element = InlineContainer("This is a ", Strong("test element"))
 
-assert element.render(flavor="pandoc") == "This is a **test element**"
+print(element.render(flavor="pandoc"))
 ```
+<!-- pyprojkit-example-end -->
+
+This is rendered as:
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_standalone" show="stdout[markdown]" -->
+```markdown
+This is a **test element**
+```
+<!-- pyprojkit-example-end -->
 
 ## Advanced features
 
@@ -558,6 +597,7 @@ assert element.render(flavor="pandoc") == "This is a **test element**"
 
 For pandoc flavor, HTML attributes can be added to various elements, including section headings:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_html_attributes" show="code" -->
 ```python
 from mdforge import Attributes, Document, Ref, Section, Span
 
@@ -586,9 +626,11 @@ my_section += Ref("my-section")
 
 doc.render_file("doc.md", flavor="pandoc")
 ```
+<!-- pyprojkit-example-end -->
 
 This is rendered as:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_html_attributes" show="text:doc.md" -->
 ```markdown
 # Section with attributes {#my-section .class1 .class2 style="color: blue;"}
 
@@ -597,13 +639,14 @@ This is rendered as:
 [See this section](#my-section)
 
 [Section with attributes](#my-section)
-
 ```
+<!-- pyprojkit-example-end -->
 
 ### Pandoc extensions
 
 As MDForge is designed with pandoc compatibility in mind, it automatically tracks required pandoc extensions:
 
+<!-- pyprojkit-example-start test="test/test_examples.py::test_pandoc_extensions" show="code" -->
 ```python
 from mdforge import Attributes, Document, Section, Strikethrough
 
@@ -617,5 +660,16 @@ doc += Strikethrough("This text is struck through")
 
 # get required pandoc extensions
 extensions = doc.get_pandoc_extensions()
-assert extensions == ["header_attributes", "strikeout"]
+print(extensions)
 ```
+<!-- pyprojkit-example-end -->
+
+This prints:
+
+<!-- pyprojkit-example-start test="test/test_examples.py::test_pandoc_extensions" show="stdout[python]" -->
+<!-- fmt: off -->
+```python
+['header_attributes', 'strikeout']
+```
+<!-- fmt: on -->
+<!-- pyprojkit-example-end -->

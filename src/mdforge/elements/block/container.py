@@ -4,7 +4,7 @@ Block elements which wrap other block elements.
 
 from __future__ import annotations
 
-from typing import Generator
+from collections.abc import Generator
 
 from ...container import BaseBlockContainer
 from ...element import BaseElement, RenderContext

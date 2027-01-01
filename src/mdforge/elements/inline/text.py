@@ -50,19 +50,16 @@ class Text(BaseInlineElement):
 
 
 class Emph(BaseTextContainer):
-
     def _render_inline(self, context: RenderContext) -> str:
         return f"_{super()._render_inline(context)}_"
 
 
 class Strong(BaseTextContainer):
-
     def _render_inline(self, context: RenderContext) -> str:
         return f"**{super()._render_inline(context)}**"
 
 
 class Underline(AttributesMixin, BaseTextContainer):
-
     def _inline_post_init(self):
         # add underline class, only relevant for pandoc flavor
         self._set_attrs(Attributes(css_classes="underline"))
@@ -75,7 +72,6 @@ class Underline(AttributesMixin, BaseTextContainer):
 
 
 class Strikethrough(BaseTextContainer):
-
     def _render_inline(self, context: RenderContext) -> str:
         return f"~~{super()._render_inline(context)}~~"
 

@@ -4,7 +4,7 @@ Text-based block elements.
 
 from __future__ import annotations
 
-from typing import Generator
+from collections.abc import Generator
 
 from ...container import InlineContainerMixin
 from ...element import BaseBlockElement, RenderContext
@@ -16,7 +16,6 @@ __all__ = [
 
 
 class Paragraph(InlineContainerMixin, BaseBlockElement):
-
     _allow_multiline = True
 
     def _render_block(self, context: RenderContext) -> Generator[str, None, None]:

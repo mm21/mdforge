@@ -43,7 +43,6 @@ def coerce_inline_text(obj: str, allow_multiline: bool = False) -> BaseInlineEle
         raise ValidationError(f"Input text cannot contain blank lines: {obj}")
 
     if len(lines) > 1 and allow_multiline:
-
         elements: list[BaseInlineElement] = []
 
         # split lines into a container of text and newline elements
@@ -90,4 +89,5 @@ def check_level(desc: str, level: int, expected: int):
         warnings.warn(
             f"Level {level} of {desc} skips levels, expected {expected} based on its placement",
             RenderWarning,
+            stacklevel=1,
         )

@@ -4,7 +4,7 @@ Common block elements.
 
 from __future__ import annotations
 
-from typing import Generator
+from collections.abc import Generator
 
 from ..._norm import CoerceSpec, norm_obj
 from ...element import Attributes, BaseBlockElement, BaseInlineElement, RenderContext

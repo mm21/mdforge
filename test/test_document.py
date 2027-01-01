@@ -208,7 +208,7 @@ def test_images(doc: Document):
             BlockImage(
                 "./image.png",
                 caption=InlineContainer(
-                    f"Block image",
+                    "Block image",
                     Strong(str(align)),
                     "aligned",
                     auto_space=True,

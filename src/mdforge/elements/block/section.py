@@ -4,7 +4,7 @@ Section element to encapsulate user-defined sections with optional heading.
 
 from __future__ import annotations
 
-from typing import Generator, Iterable
+from collections.abc import Generator, Iterable
 
 from ..._norm import CoerceSpec, norm_obj
 from ..._utils import MAX_LEVEL

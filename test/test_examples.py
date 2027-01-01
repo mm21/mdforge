@@ -5,11 +5,10 @@ Examples used in readme.
 from pytest import FixtureRequest, mark
 from pytest_powerpack import ComparisonFiles
 
-from mdforge.container import BlockContainer
-
-from .conftest import render_doc
+from .conftest import check_example
 
 
+@mark.example
 @mark.powerpack_compare_file("doc.md")
 def test_getting_started(
     request: FixtureRequest, powerpack_comparison_files: ComparisonFiles
@@ -25,9 +24,14 @@ def test_getting_started(
         elements=Paragraph("Hello, ", Strong("world"), "!"),
     )
 
-    render_doc(doc, request, powerpack_comparison_files)
+    # render pandoc-flavored Markdown document to a file
+    doc.render_file("doc.md", flavor="pandoc")
+
+    # example: off
+    check_example(doc, request, powerpack_comparison_files)
 
 
+@mark.example
 @mark.powerpack_compare_file("doc.md")
 def test_working_with_documents(
     request: FixtureRequest, powerpack_comparison_files: ComparisonFiles
@@ -57,11 +61,16 @@ def test_working_with_documents(
         Section("Point 3", elements=["Elaboration on point 3."]),
     ]
 
+    # add sections to document
     doc += [intro, key_points]
 
-    render_doc(doc, request, powerpack_comparison_files)
+    doc.render_file("doc.md", flavor="pandoc")
+
+    # example: off
+    check_example(doc, request, powerpack_comparison_files)
 
 
+@mark.example
 @mark.powerpack_compare_file("doc.md")
 def test_formatting(
     request: FixtureRequest, powerpack_comparison_files: ComparisonFiles
@@ -90,9 +99,13 @@ def test_formatting(
         auto_space=True,
     )
 
-    render_doc(doc, request, powerpack_comparison_files)
+    doc.render_file("doc.md", flavor="pandoc")
+
+    # example: off
+    check_example(doc, request, powerpack_comparison_files)
 
 
+@mark.example
 @mark.powerpack_compare_file("doc.md")
 def test_lists(request: FixtureRequest, powerpack_comparison_files: ComparisonFiles):
     from mdforge import (
@@ -151,12 +164,16 @@ def test_lists(request: FixtureRequest, powerpack_comparison_files: ComparisonFi
         ]
     )
 
-    render_doc(doc, request, powerpack_comparison_files)
+    doc.render_file("doc.md", flavor="pandoc")
+
+    # example: off
+    check_example(doc, request, powerpack_comparison_files)
 
 
+@mark.example
 @mark.powerpack_compare_file("doc.md")
 def test_tables(request: FixtureRequest, powerpack_comparison_files: ComparisonFiles):
-    from mdforge import BulletList, Cell, Document, Table
+    from mdforge import BlockContainer, BulletList, Cell, Document, Table
 
     doc = Document()
 
@@ -225,9 +242,13 @@ def test_tables(request: FixtureRequest, powerpack_comparison_files: ComparisonF
         widths_pct=[25, 75],
     )
 
-    render_doc(doc, request, powerpack_comparison_files)
+    doc.render_file("doc.md", flavor="pandoc")
+
+    # example: off
+    check_example(doc, request, powerpack_comparison_files)
 
 
+@mark.example
 @mark.powerpack_compare_file("doc.md")
 def test_images(request: FixtureRequest, powerpack_comparison_files: ComparisonFiles):
     from mdforge import BlockImage, Document, InlineImage, Paragraph
@@ -245,17 +266,25 @@ def test_images(request: FixtureRequest, powerpack_comparison_files: ComparisonF
     # block image with caption and alignment
     doc += BlockImage("./image.png", caption="Block image", align="center")
 
-    render_doc(doc, request, powerpack_comparison_files)
+    doc.render_file("doc.md", flavor="pandoc")
+
+    # example: off
+    check_example(doc, request, powerpack_comparison_files)
 
 
+@mark.example
 def test_standalone():
     from mdforge import InlineContainer, Strong
 
     element = InlineContainer("This is a ", Strong("test element"))
 
+    print(element.render(flavor="pandoc"))
+
+    # example: off
     assert element.render(flavor="pandoc") == "This is a **test element**"
 
 
+@mark.example
 @mark.powerpack_compare_file("doc.md")
 def test_html_attributes(
     request: FixtureRequest, powerpack_comparison_files: ComparisonFiles
@@ -286,9 +315,13 @@ def test_html_attributes(
     my_section += Ref(my_section, "See this section")
     my_section += Ref("my-section")
 
-    render_doc(doc, request, powerpack_comparison_files)
+    doc.render_file("doc.md", flavor="pandoc")
+
+    # example: off
+    check_example(doc, request, powerpack_comparison_files)
 
 
+@mark.example
 def test_pandoc_extensions():
     from mdforge import Attributes, Document, Section, Strikethrough
 
@@ -302,12 +335,19 @@ def test_pandoc_extensions():
 
     # get required pandoc extensions
     extensions = doc.get_pandoc_extensions()
+    print(extensions)
+
+    # example: off
     assert extensions == ["header_attributes", "strikeout"]
 
 
+@mark.example
 def test_heading_levels():
     from mdforge import Section
 
     fragment = Section("Fragment", level=3, elements=Section("Subsection"))
 
+    print(fragment.render(flavor="pandoc"))
+
+    # example: off
     assert fragment.render(flavor="pandoc") == "### Fragment\n\n#### Subsection"

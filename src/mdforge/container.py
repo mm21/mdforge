@@ -4,7 +4,8 @@ Element container functionality.
 
 from __future__ import annotations
 
-from typing import Generator, Iterable, Self
+from collections.abc import Generator, Iterable
+from typing import Self
 
 from ._norm import CoerceSpec, norm_list
 from ._utils import check_level, coerce_inline_text, validate_level
