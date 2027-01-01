@@ -1,12 +1,14 @@
 from dataclasses import replace
 
 from pyprojkit import (
+    DocsWorkflowConfig,
     GitHubConfig,
     PreflightWorkflowConfig,
     ProjectConfig,
     PythonVersions,
     ReleaseWorkflowConfig,
     RequiresPython,
+    SphinxConfig,
     TestConfig,
     create_recommended_tools,
 )
@@ -18,6 +20,7 @@ config = ProjectConfig(
     pinned_python=PythonVersions(3, (12, 14)),
     tools=replace(
         create_recommended_tools(),
+        sphinx=SphinxConfig.create_recommended(),
         # testcases write to fixed paths in test/__out__
         test=replace(TestConfig.create_recommended(), parallel_safe=False),
     ),
@@ -28,6 +31,7 @@ config = ProjectConfig(
         repo="mm21/mdforge",
         preflight_workflow=PreflightWorkflowConfig(),
         release_workflow=ReleaseWorkflowConfig(),
+        docs_workflow=DocsWorkflowConfig(),
     ),
     process_readme=True,
 )
