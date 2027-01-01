@@ -162,6 +162,8 @@ class BaseItemList(BaseBlockElement, ABC):
 
             # wrap in paragraph if needed
             if single_loose_item:
+                # Preserve the cached lines when wrapping in place.
+                text = text.copy()
                 wrap_para_cond(text)
 
             # render item text
