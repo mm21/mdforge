@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from functools import cache
-from typing import TYPE_CHECKING, Iterable
+from typing import TYPE_CHECKING
 
 from ...._norm import CoerceSpec, norm_obj
 from ...._utils import coerce_text, wrap_para_cond
@@ -65,17 +66,13 @@ class Cell(BaseNode):
 
     @property
     def _is_block(self) -> bool:
-        if isinstance(self.__content, BaseInlineElement):
-            return False
-        elif (
-            isinstance(self.__content, BlockText)
+        return not (
+            isinstance(self.__content, BaseInlineElement)
+            or isinstance(self.__content, BlockText)
             and not self.__content._has_empty_lines
-        ):
-            return False
-        else:
-            return True
+        )
 
-    @cache
+    @cache  # noqa: B019
     def _get_content(
         self, context: RenderContext, loose: bool, width: int | None = None
     ) -> list[str]:

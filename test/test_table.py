@@ -56,9 +56,7 @@ def test_variants(doc: Document):
         section += Section(desc, elements=table)
 
     for row_count in [1, ROW_COUNT]:
-
         for block in [False, True]:
-
             rows = ROWS[0:row_count]
 
             add_table(
@@ -103,7 +101,8 @@ def test_widths(doc: Document):
     """
 
     rows = [
-        [f"{cell}, width={width}" for cell, width in zip(row, WIDTHS)] for row in ROWS
+        [f"{cell}, width={width}" for cell, width in zip(row, WIDTHS, strict=True)]
+        for row in ROWS
     ]
 
     for block in [False, True]:
@@ -136,8 +135,10 @@ def test_widths_pct(doc: Document):
 
     rows = [
         [
-            f"{cell} {'a'*(cell_idx+1)*5}, width_pct={width_pct}"
-            for cell, cell_idx, width_pct in zip(row, range(COL_COUNT), widths_pct)
+            f"{cell} {'a' * (cell_idx + 1) * 5}, width_pct={width_pct}"
+            for cell, cell_idx, width_pct in zip(
+                row, range(COL_COUNT), widths_pct, strict=True
+            )
         ]
         for row in ROWS
     ]
@@ -160,7 +161,7 @@ def test_wrap(doc: Document):
     rows = [
         [
             f"{cell}\nLorem ipsum dolor sit amet, width={width}"
-            for cell, width in zip(row, WIDTHS)
+            for cell, width in zip(row, WIDTHS, strict=True)
         ]
         for row in ROWS
     ]

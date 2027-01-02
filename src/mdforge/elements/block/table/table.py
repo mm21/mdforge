@@ -4,7 +4,8 @@ Table element.
 
 from __future__ import annotations
 
-from typing import Any, Generator, Iterable, cast
+from collections.abc import Generator, Iterable
+from typing import Any, cast
 
 from mdforge._norm import CoerceSpec, norm_obj
 
@@ -23,7 +24,6 @@ VALID_CELL_TYPES = (str, BaseElement, Cell)
 
 
 class Table(BaseBlockElement):
-
     _params: TableParams
     """
     Immutable table parameters as passed by user.
@@ -75,7 +75,7 @@ class Table(BaseBlockElement):
                 )
 
         if loose and not block:
-            raise ValidationError(f"Table with loose=True requires block=True")
+            raise ValidationError("Table with loose=True requires block=True")
 
         content_rows = _normalize_cells(rows)
         header_rows = _normalize_cells(header) if header else None
@@ -227,7 +227,7 @@ def _get_col_count(rows: list[list[Cell]]) -> int:
     for row_idx, col_count in enumerate(col_counts):
         if col_count != col_counts[row_idx - 1]:
             raise ValidationError(
-                f"Inconsistent column counts: row {row_idx}={col_count}, row {row_idx-1}={col_counts[row_idx-1]}"
+                f"Inconsistent column counts: row {row_idx}={col_count}, row {row_idx - 1}={col_counts[row_idx - 1]}"
             )
 
     return col_counts[0]

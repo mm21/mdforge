@@ -1,7 +1,7 @@
 import itertools
 import math
+from collections.abc import Generator
 from functools import cached_property
-from typing import Generator
 
 from ......types import AlignType
 from ..._context import BaseRenderContext
@@ -102,7 +102,9 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
         # get raw factors needed to achieve target percents
         raw_scale_factors = [
             width_pct / unscaled_width_pct
-            for width_pct, unscaled_width_pct in zip(widths_pct, unscaled_widths_pct)
+            for width_pct, unscaled_width_pct in zip(
+                widths_pct, unscaled_widths_pct, strict=True
+            )
         ]
 
         # scale raw factors such that the smallest one is 1.0, keeping the
@@ -113,7 +115,7 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
         # scale widths according to scale factors
         scaled_widths = [
             round(width * factor)
-            for width, factor in zip(unscaled_widths, scale_factors)
+            for width, factor in zip(unscaled_widths, scale_factors, strict=True)
         ]
 
         return scaled_widths
@@ -150,7 +152,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
         # render rows
         for row_idx, vrow in enumerate(vrows):
-
             # render this row
             yield from self.__render_vrow(vrow)
 
@@ -160,7 +161,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
             has_trailing_line = section.middle_sep.line is None and row_count == 1
 
             if is_middle or has_trailing_line:
-
                 # get segment overrides from dangling lines
                 seg_overrides = [cell.dangling_line for cell in vrow]
 
@@ -214,8 +214,7 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
         line = self.variant.row_leading_sep
 
         # traverse each cell and get the next segment
-        for vcell, cell_lines in zip(vrow, row_lines):
-
+        for vcell, cell_lines in zip(vrow, row_lines, strict=True):
             # get base segment
             seg = cell_lines[line_idx] if line_idx < len(cell_lines) else ""
 
@@ -294,6 +293,7 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
             range(self.params.col_count),
             self.params.col_aligns,
             corner_overrides_,
+            strict=True,
         ):
             is_last_col = col_idx == self.params.col_count - 1
             inner_corner = sep.line if corner_override else sep.inner_corner_norm
@@ -461,7 +461,9 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
         return [
             prev and next
-            for prev, next in zip(prev_corner_overrides, next_corner_overrides)
+            for prev, next in zip(
+                prev_corner_overrides, next_corner_overrides, strict=True
+            )
         ]
 
     def __get_unscaled_widths(self) -> list[int]:
@@ -479,7 +481,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
         origin_map: dict[Cell, int] = {}
 
         for col_idx in range(self.params.col_count):
-
             # get max width of this column
 
             # list of cells and whether cell is the last spanned column
@@ -487,7 +488,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
             # select the cell at this column from each row
             for row in self.params.norm_effective_rows:
-
                 cell = row[col_idx]
 
                 # determine if this is the last spanned column: needed to
@@ -567,7 +567,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
             for row_offset, col_offset in itertools.product(
                 range(cell._rspan), range(cell._cspan)
             ):
-
                 # get virtual cell at this location, which should not have
                 # a cell yet
                 vcell = vrows[row_idx + row_offset][col_idx + col_offset]
@@ -586,7 +585,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
         # set content lines
         for vrow in vrows:
             for vcell in vrow:
-
                 if not vcell.is_spanned:
                     # no spanned cells, just set content
                     vcell.set_lines(
@@ -608,9 +606,9 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
         # validate: ensure contents got set
         for row_idx, col_idx in itertools.product(range(row_count), range(col_count)):
-            assert vrows[row_idx][
-                col_idx
-            ].content_is_set, f"Not set at {row_idx}, {col_idx}"
+            assert vrows[row_idx][col_idx].content_is_set, (
+                f"Not set at {row_idx}, {col_idx}"
+            )
 
         return vrows
 
@@ -640,7 +638,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
         heights: list[int] = []
 
         for vcell in non_rspan_vcells:
-
             if not vcell.is_origin:
                 # skip if not origin cell, we would have already counted it
                 continue
@@ -677,7 +674,6 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
         # traverse each virtual row
         for row_offset in range(vcell.cell._rspan):
-
             # select this row
             vrow = vrows[vcell.row_idx + row_offset]
 
@@ -722,7 +718,7 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
             # append segments to each list of lines
             assert len(vcell_lines) == len(line_segs)
-            for lines, seg in zip(vcell_lines, line_segs):
+            for lines, seg in zip(vcell_lines, line_segs, strict=True):
                 lines.append(seg)
 
             if len(content) == 0:
@@ -731,12 +727,11 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
         # set content for each cell in row
         assert len(vcells) == len(vcell_lines)
-        for vcell_iter, lines in zip(vcells, vcell_lines):
+        for vcell_iter, lines in zip(vcells, vcell_lines, strict=True):
             vcell_iter.set_lines(lines)
 
         # if this is isn't the last row, set dangling line
         if not last_row:
-
             segs: list[str]
 
             if len(content):
@@ -748,7 +743,7 @@ class FrameRenderContext(BaseRenderContext[FrameTableVariant]):
 
             # set dangling lines
             assert len(vcells) == len(segs)
-            for vcell_iter, seg in zip(vcells, segs):
+            for vcell_iter, seg in zip(vcells, segs, strict=True):
                 vcell_iter.set_dangling_line(seg)
 
 

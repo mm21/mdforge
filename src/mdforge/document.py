@@ -4,7 +4,8 @@ Interface for Markdown document generation.
 
 from __future__ import annotations
 
-from typing import Any, Generator, Iterable, Mapping
+from collections.abc import Generator, Iterable, Mapping
+from typing import Any
 
 import yaml
 

@@ -27,8 +27,7 @@ def test_flat(doc: Document):
     Test lists with no nesting.
     """
 
-    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES):
-
+    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES, strict=True):
         section = Section(name)
         doc += section
         section += list_cls(
@@ -46,8 +45,9 @@ def test_nested(doc: Document):
     Test lists with nesting.
     """
 
-    for list_cls, name, idx in zip(LIST_CLASSES, LIST_NAMES, range(len(LIST_CLASSES))):
-
+    for list_cls, name, idx in zip(
+        LIST_CLASSES, LIST_NAMES, range(len(LIST_CLASSES)), strict=True
+    ):
         other_list_cls = LIST_CLASSES[idx - 1]
         other_list_name = other_list_cls.__name__
 
@@ -106,7 +106,7 @@ def test_tight(doc: Document):
     Test "tight" pandoc lists.
     """
 
-    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES):
+    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES, strict=True):
         section = Section(f"{name}, 1 element")
         doc += section
         section += list_cls(["a"])
@@ -132,8 +132,7 @@ def test_loose(doc: Document):
     Test "loose" pandoc lists.
     """
 
-    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES):
-
+    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES, strict=True):
         section = Section(f"{name}, 1 element")
         doc += section
         section += list_cls(["a"], loose=True)
@@ -192,8 +191,7 @@ def test_elements(doc: Document):
     Test lists with elements as text.
     """
 
-    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES):
-
+    for list_cls, name in zip(LIST_CLASSES, LIST_NAMES, strict=True):
         section = Section(f"{name}, inline")
         doc += section
         section += list_cls(

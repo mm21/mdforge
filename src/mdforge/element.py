@@ -5,9 +5,10 @@ Base element functionality.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Generator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Generator, Mapping, Sequence
+from typing import TYPE_CHECKING
 
 from ._norm import norm_list
 from .exceptions import ValidationError
@@ -161,9 +162,9 @@ class BaseElement(BaseNode, ABC):
         from .container import BaseBlockContainer
 
         parent = self._parent
-        assert isinstance(
-            parent, BaseBlockContainer
-        ), f"Element has not been placed in a container: {self}"
+        assert isinstance(parent, BaseBlockContainer), (
+            f"Element has not been placed in a container: {self}"
+        )
         return parent
 
 

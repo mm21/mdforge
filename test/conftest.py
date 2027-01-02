@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import logging
+import shutil
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable
+from typing import TYPE_CHECKING
 
 from pytest import FixtureRequest, Parser, fixture, mark
 
@@ -12,7 +14,7 @@ if TYPE_CHECKING:
 
 from mdforge import Document
 
-pytest_plugins = ["pytest_powerpack"]
+pytest_plugins = ["pyprojkit.pytest", "pytest_powerpack"]
 
 logging.basicConfig(level=logging.INFO)
 
@@ -85,11 +87,33 @@ def render_doc(
     Render document for pandoc flavor, run pandoc based on command line flags, and
     compare output.
     """
+    doc.render_file(powerpack_comparison_files.out_file, flavor="pandoc")
+    check_doc(doc, request, powerpack_comparison_files)
+
+
+def check_example(
+    doc: Document,
+    request: FixtureRequest,
+    powerpack_comparison_files: ComparisonFiles,
+):
+    """
+    Check the `doc.md` rendered by an example in its temporary directory.
+    """
+    shutil.copy("doc.md", powerpack_comparison_files.out_file)
+    check_doc(doc, request, powerpack_comparison_files)
+
+
+def check_doc(
+    doc: Document,
+    request: FixtureRequest,
+    powerpack_comparison_files: ComparisonFiles,
+):
+    """
+    Run pandoc on an already rendered document based on command line flags and compare
+    output.
+    """
     # just-in-time import so asserts can be rewritten
     import pytest_powerpack
-
-    # render document
-    doc.render_file(powerpack_comparison_files.out_file, flavor="pandoc")
 
     # additionally run pandoc if flags passed
     html = bool(request.config.getoption("--html"))

@@ -174,7 +174,6 @@ class TableParams:
 
         for row_idx, row in enumerate(rows):
             for cell in row:
-
                 # advance to column with next available cell
                 col_idx = 0
                 for col_idx in range(col_count):

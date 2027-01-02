@@ -4,7 +4,7 @@ Definition list.
 
 from __future__ import annotations
 
-from typing import Generator, Iterable, Sequence
+from collections.abc import Generator, Iterable, Sequence
 
 from ...._norm import CoerceSpec, norm_list, norm_obj
 from ....element import (
@@ -76,14 +76,13 @@ class DefinitionItem(BaseNode):
 
             # render lines for this definition
             for line_idx, line in enumerate(definition._render_element_norm(context)):
-
                 # include ":" for first line
                 is_first_line = line_idx == 0
                 leading_char, indent = (
                     (":", INDENT - 1) if is_first_line else ("", INDENT)
                 )
 
-                yield f"{leading_char}{' '*indent}{line}"
+                yield f"{leading_char}{' ' * indent}{line}"
 
             # render blank line between definitions if required
             if not (is_last_def or compact):

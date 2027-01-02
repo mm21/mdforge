@@ -5,8 +5,8 @@ Item-based list elements.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Generator, Sequence
 from functools import cache
-from typing import Generator, Sequence
 
 from ...._norm import CoerceSpec, norm_list, norm_obj
 from ...._utils import coerce_text, wrap_para_cond
@@ -25,7 +25,6 @@ type ListItemType = BaseElement | ListItem | str
 
 
 class ListItem(BaseNode):
-
     _content_location = "list items"
 
     __element: BaseElement
@@ -61,7 +60,7 @@ class ListItem(BaseNode):
             line.strip() == "" for line in self._render_text(context)
         )
 
-    @cache
+    @cache  # noqa: B019
     def _render_text(self, context: RenderContext) -> list[str]:
         """
         Get text, rendering element.
@@ -155,7 +154,6 @@ class BaseItemList(BaseBlockElement, ABC):
 
         # traverse items
         for item in items:
-
             # get item text
             text: list[str] = item._render_text(context)
             assert len(text)
@@ -166,7 +164,6 @@ class BaseItemList(BaseBlockElement, ABC):
 
             # render item text
             for line_idx, line in enumerate(text):
-
                 # only apply marker to first line
                 marker_ = marker if line_idx == 0 else " " * len(marker)
 

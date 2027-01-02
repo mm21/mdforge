@@ -4,8 +4,9 @@ Utilities to normalize objects.
 # TODO: move out to separate package w/similar utilities
 """
 
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Any, Callable, Iterable
+from typing import Any
 
 __all__ = [
     "CoerceSpec",
@@ -48,10 +49,8 @@ def norm_obj[ExpectT](
         # already have expected type
         return obj
     else:
-
         # try to coerce using provided specs
         for coerce_spec in coerce_specs:
-
             if isinstance(obj, coerce_spec.from_types):
                 # coerce using this spec
                 obj_norm = coerce_spec.to_type(obj)
