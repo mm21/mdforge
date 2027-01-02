@@ -7,9 +7,6 @@ resolution-markers = [
     "python_full_version < '3.13'",
 ]
 
-[manifest]
-overrides = [{ name = "pytest", specifier = ">=9,<10" }]
-
 [[package]]
 name = "accessible-pygments"
 version = "0.0.5"
@@ -869,8 +866,8 @@ requires-dist = [{ name = "pyyaml", specifier = ">=6.0.2,<7" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "pyprojkit", extras = ["all"], specifier = ">=0.11.0,<0.12.0" },
-    { name = "pytest-powerpack", specifier = ">=0.1.5,<0.2" },
+    { name = "pyprojkit", extras = ["all"], specifier = ">=0.11.1,<0.12.0" },
+    { name = "pytest-powerpack", specifier = ">=0.1.6,<0.2" },
     { name = "types-pyyaml", specifier = ">=6.0.12,<7" },
 ]
 
@@ -1162,7 +1159,7 @@ wheels = [
 
 [[package]]
 name = "pyprojkit"
-version = "0.11.0"
+version = "0.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "doit" },
@@ -1172,9 +1169,9 @@ dependencies = [
     { name = "tomlkit" },
     { name = "yamlcore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9f/70/b368173a7ef6a243cb114ca8f71053fd226fd9f72d1e61fd0fddd56b2fb5/pyprojkit-0.11.0.tar.gz", hash = "sha256:a602439b68097c9a7b8e29e0a7510b384ecb5708b7afcacaf3a303652bd3f4b8", size = 116798, upload-time = "2027-01-01T22:26:48.187Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ae/39/8208b9184cac4f538441fd20a8a0d28cb4f6ef92f1ca6b144272ffe444b8/pyprojkit-0.11.1.tar.gz", hash = "sha256:f848c75a5640768bf1d02bf941c66ff1e3fbbc2a7c8dddb858bb5d32263506db", size = 119034, upload-time = "2027-01-02T06:44:29.588Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8a/52/be175d27d15776bdcc698172a3302789a6ecd8756b87d65e824b7b439e81/pyprojkit-0.11.0-py3-none-any.whl", hash = "sha256:80f069f1d38747cf73a3d453da8c364df92a7d39b8cf6c8baf989ced4b017a62", size = 113391, upload-time = "2027-01-01T22:26:47.243Z" },
+    { url = "https://files.pythonhosted.org/packages/a8/04/04264fee47f0e1a8e1a6d81f74c4a50ca8deea9203fd8b698a52f2e8948a/pyprojkit-0.11.1-py3-none-any.whl", hash = "sha256:25a02e8c1c6082fbb7646a409d4fd115ab0dd8f8342b75f97ca91d748aebd37c", size = 115155, upload-time = "2027-01-02T06:44:28.483Z" },
 ]
 
 [package.optional-dependencies]
@@ -1212,15 +1209,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyrollup"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d7/27/79fd7b38ba488482ed0813db78b6e0e49fde9417c967c755ca3800655f6e/pyrollup-0.1.0.tar.gz", hash = "sha256:388c152b20b5467d2378462dcc6bac121db3bd98ef1902874caa0e30b24a0f21", size = 3420, upload-time = "2023-11-21T02:02:26.087Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/8f/4375e0fbf96962aca89243ee0661956972bf8350c283acc13ec4a6dd7918/pyrollup-0.1.0-py3-none-any.whl", hash = "sha256:a2f73b823e251f6e3c9e14dfe7ce43323824a62fe5fc66d5e6221db6d9fae6ba", size = 3807, upload-time = "2023-11-21T02:02:24.091Z" },
-]
-
-[[package]]
 name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1253,15 +1241,14 @@ wheels = [
 
 [[package]]
 name = "pytest-powerpack"
-version = "0.1.5"
+version = "0.1.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pyrollup" },
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/da/1e/c4b41addfbd6ed6dde7f026a232d57b2f2aa84f92b3f389fb75ce34976e3/pytest_powerpack-0.1.5.tar.gz", hash = "sha256:1dde50a8ec1c06d6d6109aac2d94c04dbe979330b6b6a720e3dc9d996c928f07", size = 3301, upload-time = "2025-01-04T01:21:51.254Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/38/aa/ec22957b517e391f4e9438357aeda33a545b5396effeb54d5af95d7e2e35/pytest_powerpack-0.1.6.tar.gz", hash = "sha256:3737da9d257e54b81c5ab0983a44e0cc24519a300306c5a5d68d36bd430cbbe0", size = 5979, upload-time = "2027-01-02T07:20:03.825Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/c2/3136e6f12dc54803684c5b68aa68afca4f908ff6ed73e3b2d940b044d610/pytest_powerpack-0.1.5-py3-none-any.whl", hash = "sha256:23c981f2ae2691def51405846d5a9dfe922993bcb725dacea6fab7a99762d283", size = 4203, upload-time = "2025-01-04T01:21:49.048Z" },
+    { url = "https://files.pythonhosted.org/packages/96/2a/bdd9c5161d366ced5c857b9211a52f64ae04ac49362afe8d24a02646a1e1/pytest_powerpack-0.1.6-py3-none-any.whl", hash = "sha256:892028154f498ae7dcfded99b034970518d2c60988617aab5276b82a02b46573", size = 6778, upload-time = "2027-01-02T07:20:03.022Z" },
 ]
 
 [[package]]
