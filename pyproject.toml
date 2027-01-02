@@ -30,8 +30,8 @@ homepage = "https://github.com/mm21/mdforge"
 
 [dependency-groups]
 dev = [
-  "pyprojkit[all]>=0.11.0,<0.12.0",
-  "pytest-powerpack>=0.1.5,<0.2",
+  "pyprojkit[all]>=0.11.1,<0.12.0",
+  "pytest-powerpack>=0.1.6,<0.2",
   "types-pyyaml>=6.0.12,<7"
 ]
 
@@ -62,10 +62,6 @@ verbosity = 2  # pyprojkit-managed
 check_untyped_defs = true  # pyprojkit-managed
 python_version = "3.12"  # pyprojkit-managed
 
-[[tool.mypy.overrides]]
-ignore_missing_imports = true
-module = ["pytest_powerpack", "pytest_powerpack.*"]
-
 [tool.nox]
 default_venv_backend = "uv"  # pyprojkit-managed
 envdir = "__cache__/nox"  # pyprojkit-managed
@@ -80,7 +76,7 @@ addopts = [
   "-rap"
 ]  # pyprojkit-managed
 cache_dir = "__cache__/pytest"  # pyprojkit-managed
-powerpack_underline = "True"
+powerpack_underline = true
 testpaths = ["test"]  # pyprojkit-managed
 
 [tool.ruff]
@@ -104,7 +100,3 @@ sort_first = [
 ]  # pyprojkit-managed
 sort_table_keys = true  # pyprojkit-managed
 spaces_before_inline_comment = 2  # pyprojkit-managed
-
-[tool.uv]
-# pytest-powerpack 0.1.5 requires pytest<9, but pyprojkit requires pytest>=9
-override-dependencies = ["pytest>=9,<10"]
